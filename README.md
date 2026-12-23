@@ -9,6 +9,35 @@ podman container) as the DSH web search provider.
 - The shipped anonymous HTTP fetcher (`fetchProvider: http`) remains the
   `web_fetch` backend.
 
+## Requirements
+
+- A running RustXNG HTTP server that answers
+  `GET ${baseUrl}/search?q=...&format=json`. The default `baseUrl` is
+  `http://127.0.0.1:29483`.
+- DSH with the Web UI. Installing the plugin fetches one npm dependency
+  (`@deepseek-ai/schemastery`) through pnpm.
+- No RustXNG binary is bundled or downloaded by this plugin, and no executable
+  is started.
+
+## Install
+
+1. Open **Plugins** in the DSH sidebar and choose **Add plugin**.
+2. Enter one of these sources:
+   - GitHub: `https://github.com/Nakaji-M/dsh-rustxng-local.git`
+   - An absolute path to a downloaded `.tgz` release/tarball
+   - An absolute path to a local checkout (run `pnpm install --prod` in it first)
+3. Install and enable `dsh-rustxng-local`. Its bundle patch adds the
+   `rustxng-local` row, pins the web search provider to it, and keeps the
+   shipped `http` fetch provider.
+4. Open **Plugins > Installed plugins > Local RustXNG web search**, open the
+   `rustxng-local` row's **Configure** page, set **Base URL** to a RustXNG
+   endpoint reachable from this DSH host, and click **Save**.
+5. Start a new session. `web_search` uses RustXNG; `web_fetch` uses the shipped
+   HTTP fetcher.
+
+Refresh the DSH page if the Configure control does not appear immediately after
+installation.
+
 ## Configuration
 
 The bundle patch pins `web.searchProvider` to `rustxng-local`. Open **Plugins >
@@ -53,3 +82,9 @@ The default `baseUrl` is `http://127.0.0.1:29483` (a RustXNG server on the same
 machine). For another device, set **Base URL** in that device's plugin settings
 to the address that reaches port 29483 on the RustXNG host, such as its LAN
 address or an external URL.
+
+## Security notes
+
+- The plugin only sends HTTP requests to the configured `baseUrl`.
+- It sends no credentials or API keys. If RustXNG is reachable from other
+  machines, restrict access at the network or reverse-proxy layer.
