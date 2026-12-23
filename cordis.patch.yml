@@ -1,0 +1,16 @@
+# Registers a local, self-hosted RustXNG instance as the DSH web search provider.
+# No binary is downloaded or executed by this bundle; it only calls the configured
+# HTTP endpoint (baseUrl) with the RustXNG /search?format=json API.
+- insert:
+    - id: rustxng-local
+      name: dsh-rustxng-local
+      config:
+        baseUrl: http://127.0.0.1:29483
+
+# `config` on the web row is replaced wholesale, so both fields are restated:
+# search uses the self-hosted RustXNG, fetch keeps the shipped HTTP fetcher.
+- id: web
+  name: '@deepseek-ai/dsh-web'
+  config:
+    searchProvider: rustxng-local
+    fetchProvider: http

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Local RustXNG web search",
+    "description": "Registers the RustXNG metasearch server you already run as the DSH web search provider. Its base URL is configurable in the plugin's settings. It downloads or executes nothing."
+  }
+}
